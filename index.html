@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiteHunt - Discover Amazing Web Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: #fafafa;
+            color: #1a1a1a;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 97, 84, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 97, 84, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 97, 84, 0); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .fade-in { animation: fadeIn 0.6s ease-out; }
+        .slide-in { animation: slideIn 0.5s ease-out; }
+        .bounce { animation: bounce 2s infinite; }
+        .pulse { animation: pulse 2s infinite; }
+        .shake { animation: shake 0.5s ease-in-out; }
+        
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #e6e6e6;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #ff6154;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #ff6154, #ff8a50);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover .logo-icon {
+            transform: rotate(5deg);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            position: relative;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+        
+        .nav-links a:hover {
+            color: #ff6154;
+            background: rgba(255, 97, 84, 0.05);
+        }
+        
+        .nav-links a.active {
+            color: #ff6154;
+            background: rgba(255, 97, 84, 0.1);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .btn-login {
+            color: #666;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-login:hover {
+            background: rgba(0,0,0,0.05);
+        }
+        
+        .submit-btn, .btn-primary {
+            background: linear-gradient(135deg, #ff6154, #ff8a50);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 22px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(255, 97, 84, 0.3);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .submit-btn:hover, .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(255, 97, 84, 0.4);
+        }
+        
+        .submit-btn:active, .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        /* User Menu */
+        .user-menu {
+            position: relative;
+        }
+        
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6154, #ff8a50);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .user-avatar:hover {
+            transform: scale(1.1);
+        }
+        
+        .user-dropdown {
+            position: absolute;
+            top: 120%;
+            right: 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            padding: 8px 0;
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.2s ease;
+        }
+        
+        .user-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .user-dropdown a {
+            display: block;
+            padding: 12px 20px;
+            color: #333;
+            text-decoration: none;
+            transition: background 0.2s ease;
+            font-size: 14px;
+        }
+        
+        .user-dropdown a:hover {
+            background: #f8f9fa;
+        }
+        
+        /* Pages Container */
+        .page {
+            display: none;
+            min-height: calc(100vh - 80px);
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 60px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            border: 1px solid #e6e6e6;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #666;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            animation: fadeIn 0.8s ease-out 0.2s both;
+        }
+        
+        .hero-badge::before {
+            content: "🎨";
+        }
+        
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            animation: fadeIn 0.8s ease-out 0.4s both;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 36px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeIn 0.8s ease-out 0.6s both;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+            animation: fadeIn 0.8s ease-out 0.8s both;
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #333;
+            padding: 14px 28px;
+            border: 1px solid #e6e6e6;
+            border-radius: 24px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-secondary:hover {
+            border-color: #ccc;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transform: translateY(-1px);
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            animation: fadeIn 0.8s ease-out 1s both;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ff6154;
+            margin-bottom: 4px;
+            counter-reset: number;
+        }
+        
+        .stat-label {
+            color: #999;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 40px 0 80px;
+        }
+        
+        .section-header {
+            margin-bottom: 32px;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+        
+        .section-subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .filters {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 32px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+        
+        .filter {
+            background: white;
+            border: 1px solid #e6e6e6;
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        
+        .filter:hover {
+            border-color: #ff6154;
+            color: #ff6154;
+            transform: translateY(-1px);
+        }
+        
+        .filter.active {
+            background: #ff6154;
+            border-color: #ff6154;
+            color: white;
+            transform: translateY(-1px);
+        }
+        
+        .websites-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .website-item {
+            background: white;
+            border: 1px solid #e6e6e6;
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .website-item:hover {
+            border-color: #ff6154;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            transform: translateY(-2px);
+        }
+        
+        .website-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .website-rank {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            font-weight: 700;
+            color: #666;
+            font-size: 14px;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .website-rank.top-3 {
+            background: linear-gradient(135deg, #ff6154, #ff8a50);
+            color: white;
+        }
+        
+        .website-preview {
+            width: 80px;
+            height: 60px;
+            background: #f8f9fa;
+            border: 1px solid #e6e6e6;
+            border-radius: 8px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #999;
+            background-image: linear-gradient(45deg, #f8f9fa 25%, transparent 25%), 
+                              linear-gradient(-45deg, #f8f9fa 25%, transparent 25%), 
+                              linear-gradient(45deg, transparent 75%, #f8f9fa 75%), 
+                              linear-gradient(-45deg, transparent 75%, #f8f9fa 75%);
+            background-size: 8px 8px;
+            background-position: 0 0, 0 4px, 4px -4px, -4px 0px;
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .website-item:hover .website-preview {
+            transform: scale(1.05);
+        }
+        
+        .website-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .website-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .website-badge {
+            background: #f0f9ff;
+            color: #0284c7;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+        
+        .website-badge.hot {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .website-badge.new {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+        
+        .website-description {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        
+        .website-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 13px;
+            color: #999;
+        }
+        
+        .website-url {
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        
+        .website-url:hover {
+            color: #ff6154;
+        }
+        
+        .website-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-left: auto;
+        }
+        
+        .upvote-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: white;
+            border: 1px solid #e6e6e6;
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 60px;
+        }
+        
+        .upvote-btn:hover {
+            border-color: #ff6154;
+            background: #fff5f5;
+            transform: translateY(-1px);
+        }
+        
+        .upvote-btn.voted {
+            border-color: #ff6154;
+            background: #ff6154;
+            color: white;
+            animation: bounce 0.6s ease;
+        }
+        
+        .upvote-icon {
+            font-size: 16px;
+            margin-bottom: 2px;
+            transition: transform 0.2s ease;
+        }
+        
+        .upvote-btn:hover .upvote-icon {
+            transform: translateY(-2px);
+        }
+        
+        .upvote-count {
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .featured-badge {
+            position: absolute;
+            top: -8px;
+            right: 20px;
+            background: linear-gradient(135deg, #f59e0b, #f97316);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+            animation: bounce 2s infinite;
+        }
+        
+        /* Auth Forms */
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .auth-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        .auth-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+        
+        .auth-header p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e6e6e6;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            background: white;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #ff6154;
+            box-shadow: 0 0 0 3px rgba(255, 97, 84, 0.1);
+        }
+        
+        .form-input.error {
+            border-color: #ef4444;
+            animation: shake 0.5s ease;
+        }
+        
+        .form-error {
+            color: #ef4444;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+        
+        .auth-button {
+            width: 100%;
+            background: linear-gradient(135deg, #ff6154, #ff8a50);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 20px;
+        }
+        
+        .auth-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(255, 97, 84, 0.4);
+        }
+        
+        .auth-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .auth-toggle {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .auth-toggle a {
+            color: #ff6154;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .auth-toggle a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Submit Form */
+        .submit-page {
+            padding: 40px 0;
+        }
+        
+        .submit-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .submit-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .submit-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+        
+        .submit-header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e6e6e6;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+            transition: all 0.2s ease;
+        }
+        
+        .form-textarea:focus {
+            outline: none;
+            border-color: #ff6154;
+            box-shadow: 0 0 0 3px rgba(255, 97, 84, 0.1);
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e6e6e6;
+            border-radius: 12px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .form-select:focus {
+            outline: none;
+            border-color: #ff6154;
+            box-shadow: 0 0 0 3px rgba(255, 97, 84, 0.1);
+        }
+        
+        /* Vote Modal */
+        .vote-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+        
+        .vote-modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .vote-modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s ease-out 0.2s both;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        
+        .vote-modal.active .vote-modal-content {
+            transform: scale(1);
+        }
+        
+        .vote-progress {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+        
+        .progress-bar {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .progress-step {
+            width: 40px;
+            height: 4px;
+            background: #e6e6e6;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .progress-step.completed {
+            background: #ff6154;
+        }
+        
+        .progress-step.active {
+            background: linear-gradient(90deg, #ff6154, #e6e6e6);
+        }
+        
+        .vote-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .vote-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+        
+        .vote-header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .vote-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+        
+        .vote-option {
+            border: 2px solid #e6e6e6;
+            border-radius: 16px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .vote-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .vote-option:hover::before {
+            left: 100%;
+        }
+        
+        .vote-option:hover {
+            border-color: #ff6154;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+        }
+        
+        .vote-option.selected {
+            border-color: #ff6154;
+            background: linear-gradient(135deg, #fff5f5, #fff);
+            box-shadow: 0 8px 24px rgba(255, 97, 84, 0.2);
+            transform: translateY(-4px);
+        }
+        
+        .vote-option-preview {
+            height: 200px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 14px;
+            background-image: linear-gradient(45deg, #f8f9fa 25%, transparent 25%), 
+                              linear-gradient(-45deg, #f8f9fa 25%, transparent 25%), 
+                              linear-gradient(45deg, transparent 75%, #f8f9fa 75%), 
+                              linear-gradient(-45deg, transparent 75%, #f8f9fa 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+            transition: transform 0.3s ease;
+        }
+        
+        .vote-option:hover .vote-option-preview {
+            transform: scale(1.02);
+        }
+        
+        .vote-option-info h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+        }
+        
+        .vote-option-category {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .vote-option-url {
+            color: #999;
+            font-size: 13px;
+        }
+        
+        .vote-actions {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+        
+        .btn-outline {
+            background: white;
+            color: #666;
+            border: 1px solid #e6e6e6;
+            padding: 12px 24px;
+            border-radius: 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-outline:hover {
+            border-color: #ccc;
+            color: #333;
+            transform: translateY(-1px);
+        }
+        
+        /* Success/Loading States */
+        .success-message {
+            text-align: center;
+            padding: 60px 40px;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .success-icon {
+            font-size: 64px;
+            margin-bottom: 24px;
+            animation: bounce 1s ease-out;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #ff6154;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: 1px solid #e6e6e6;
+            border-radius: 12px;
+            padding: 16px 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            z-index: 2000;
+            max-width: 400px;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            animation: slideInRight 0.5s ease-out forwards;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(400px); }
+            to { transform: translateX(0); }
+        }
+        
+        .notification.success {
+            border-left: 4px solid #10b981;
+        }
+        
+        .notification.error {
+            border-left: 4px solid #ef4444;
+        }
+        
+        .notification.info {
+            border-left: 4px solid #3b82f6;
+        }
+        
+        /* User Profile */
+        .profile-header {
+            background: linear-gradient(135deg, #ff6154, #ff8a50);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-radius: 0 0 32px 32px;
+            margin-bottom: 40px;
+        }
+        
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 auto 16px;
+            border: 4px solid rgba(255,255,255,0.3);
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .profile-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 24px;
+        }
+        
+        .profile-stat {
+            text-align: center;
+        }
+        
+        .profile-stat-number {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .profile-stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .profile-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+        
+        .profile-section {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+        
+        .profile-section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #1a1a1a;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .nav-links.mobile-menu {
+                display: flex;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+                animation: slideDown 0.3s ease-out;
+            }
+            
+            @keyframes slideDown {
+                from { transform: translateY(-20px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 20px;
+                cursor: pointer;
+                color: #666;
+            }
+            
+            .website-header {
+                flex-wrap: wrap;
+            }
+            
+            .website-actions {
+                margin-left: 0;
+                margin-top: 12px;
+                width: 100%;
+                justify-content: flex-start;
+            }
+            
+            .vote-comparison {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .vote-modal-content {
+                padding: 24px;
+                margin: 20px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .auth-container {
+                margin: 20px;
+                padding: 24px;
+            }
+            
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo" onclick="showPage('home')">
+                    <div class="logo-icon">S</div>
+                    SiteHunt
+                </a>
+                <div class="nav-links" id="navLinks">
+                    <a href="#" class="active" onclick="showPage('home')">Today</a>
+                    <a href="#" onclick="showPage('weekly')">This Week</a>
+                    <a href="#" onclick="showPage('categories')">Categories</a>
+                    <a href="#" onclick="showPage('collections')">Collections</a>
+                    <div class="auth-buttons" id="authButtons">
+                        <a href="#" class="btn-login" onclick="showPage('login')">Login</a>
+                        <a href="#" class="submit-btn" onclick="openVoteModal()">Submit Website</a>
+                    </div>
+                </div>
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <div class="user-avatar" onclick="toggleUserMenu()">J</div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" onclick="showPage('profile')">Profile</a>
+                        <a href="#" onclick="showPage('submissions')">My Submissions</a>
+                        <a href="#" onclick="showPage('votes')">My Votes</a>
+                        <a href="#" onclick="logout()">Logout</a>
+                    </div>
+                </div>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" style="display: none;">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div class="page active" id="homePage">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-badge">
+                    Discover the best in web design daily
+                </div>
+                <h1>The best websites,<br>ranked by designers</h1>
+                <p>Discover exceptional web design and share your own creations with a community that values quality.</p>
+                
+                <div class="hero-cta">
+                    <a href="#websites" class="btn-primary">
+                        🚀 Explore Today's Best
+                    </a>
+                    <a href="#" class="btn-secondary" onclick="checkAuthAndSubmit()">
+                        📤 Submit Your Site
+                    </a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number" id="totalSites">3,247</div>
+                        <div class="stat-label">websites ranked</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" id="totalVotes">28,459</div>
+                        <div class="stat-label">design votes</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" id="totalUsers">8,921</div>
+                        <div class="stat-label">active hunters</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <main class="main-content">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">🔥 Today's Top Websites</h2>
+                    <p class="section-subtitle">The highest-rated designs discovered today</p>
+                </div>
+
+                <div class="filters">
+                    <div class="filter active" onclick="filterWebsites('all')">🌟 All</div>
+                    <div class="filter" onclick="filterWebsites('saas')">💼 SaaS</div>
+                    <div class="filter" onclick="filterWebsites('ecommerce')">🛒 E-commerce</div>
+                    <div class="filter" onclick="filterWebsites('portfolio')">🎨 Portfolio</div>
+                    <div class="filter" onclick="filterWebsites('agency')">🏢 Agency</div>
+                    <div class="filter" onclick="filterWebsites('mobile')">📱 Mobile</div>
+                    <div class="filter" onclick="filterWebsites('landing')">🎯 Landing</div>
+                </div>
+
+                <div class="websites-list" id="websitesList">
+                    <!-- Websites will be populated by JavaScript -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Login Page -->
+    <div class="page" id="loginPage">
+        <div class="auth-page">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h1>Welcome back</h1>
+                    <p>Sign in to your SiteHunt account</p>
+                </div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" id="loginEmail" placeholder="Enter your email" required>
+                        <div class="form-error" id="loginEmailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password" required>
+                        <div class="form-error" id="loginPasswordError"></div>
+                    </div>
+                    <button type="submit" class="auth-button" id="loginButton">
+                        <span class="button-text">Sign In</span>
+                    </button>
+                </form>
+                <div class="auth-toggle">
+                    Don't have an account? <a href="#" onclick="showPage('signup')">Sign up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div class="page" id="signupPage">
+        <div class="auth-page">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h1>Join SiteHunt</h1>
+                    <p>Discover and share amazing web designs</p>
+                </div>
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" id="signupName" placeholder="Enter your full name" required>
+                        <div class="form-error" id="signupNameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" id="signupEmail" placeholder="Enter your email" required>
+                        <div class="form-error" id="signupEmailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-input" id="signupPassword" placeholder="Create a password" required>
+                        <div class="form-error" id="signupPasswordError"></div>
+                    </div>
+                    <button type="submit" class="auth-button" id="signupButton">
+                        <span class="button-text">Create Account</span>
+                    </button>
+                </form>
+                <div class="auth-toggle">
+                    Already have an account? <a href="#" onclick="showPage('login')">Sign in</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submit Page -->
+    <div class="page" id="submitPage">
+        <div class="submit-page">
+            <div class="container">
+                <div class="submit-container">
+                    <div class="submit-header">
+                        <h1>Submit Your Website</h1>
+                        <p>Share your amazing design with the community</p>
+                    </div>
+                    <form id="submitForm">
+                        <div class="form-group">
+                            <label class="form-label">Website Title</label>
+                            <input type="text" class="form-input" id="submitTitle" placeholder="e.g. Framer AI" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Website URL</label>
+                                <input type="url" class="form-input" id="submitUrl" placeholder="https://framer.com/ai" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Category</label>
+                                <select class="form-select" id="submitCategory" required>
+                                    <option value="">Select category</option>
+                                    <option value="saas">SaaS</option>
+                                    <option value="ecommerce">E-commerce</option>
+                                    <option value="portfolio">Portfolio</option>
+                                    <option value="agency">Agency</option>
+                                    <option value="mobile">Mobile</option>
+                                    <option value="landing">Landing Page</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-textarea" id="submitDescription" placeholder="Describe what makes this design special. Focus on UI/UX elements, innovation, and user experience..." required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Tags (comma separated)</label>
+                                <input type="text" class="form-input" id="submitTags" placeholder="modern, minimal, dashboard">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Your Role</label>
+                                <select class="form-select" id="submitRole">
+                                    <option value="creator">Creator/Owner</option>
+                                    <option value="designer">Designer</option>
+                                    <option value="developer">Developer</option>
+                                    <option value="fan">Fan/User</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary" id="submitButton" style="width: 100%; justify-content: center;">
+                            <span class="button-text">Submit Website</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div class="page" id="profilePage">
+        <div class="profile-header">
+            <div class="container">
+                <div class="profile-avatar" id="profileAvatar">J</div>
+                <div class="profile-name" id="profileName">John Doe</div>
+                <p>Member since November 2024</p>
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <div class="profile-stat-number" id="userSubmissions">7</div>
+                        <div class="profile-stat-label">Submissions</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-number" id="userVotes">142</div>
+                        <div class="profile-stat-label">Votes Cast</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-number" id="userScore">1,284</div>
+                        <div class="profile-stat-label">Hunter Score</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="profile-content">
+                <div class="profile-section">
+                    <h3>Recent Submissions</h3>
+                    <div id="recentSubmissions">
+                        <!-- Recent submissions will be populated here -->
+                    </div>
+                </div>
+                <div class="profile-section">
+                    <h3>Recent Votes</h3>
+                    <div id="recentVotes">
+                        <!-- Recent votes will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vote Modal -->
+    <div class="vote-modal" id="voteModal">
+        <div class="vote-modal-content">
+            <div class="vote-progress">
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-step completed"></div>
+                    <div class="progress-step active"></div>
+                    <div class="progress-step"></div>
+                </div>
+            </div>
+            
+            <div class="vote-header">
+                <h2>Help us maintain quality 🎨</h2>
+                <p>Vote on design quality to earn the right to submit your website. Choose the site with better UI/UX design.</p>
+            </div>
+            
+            <div class="vote-comparison" id="voteComparison">
+                <div class="vote-option" onclick="selectVoteOption(this)" data-option="a">
+                    <div class="vote-option-preview">Website A Preview</div>
+                    <div class="vote-option-info">
+                        <h3 id="optionATitle">TechFlow Dashboard</h3>
+                        <div class="vote-option-category" id="optionACategory">SaaS • Analytics Platform</div>
+                        <div class="vote-option-url" id="optionAUrl">techflow.io</div>
+                    </div>
+                </div>
+                
+                <div class="vote-option" onclick="selectVoteOption(this)" data-option="b">
+                    <div class="vote-option-preview">Website B Preview</div>
+                    <div class="vote-option-info">
+                        <h3 id="optionBTitle">MinimalShop</h3>
+                        <div class="vote-option-category" id="optionBCategory">E-commerce • Fashion Store</div>
+                        <div class="vote-option-url" id="optionBUrl">minimalshop.co</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vote-actions">
+                <button class="btn-outline" onclick="closeVoteModal()">Skip for now</button>
+                <button class="btn-primary" onclick="submitVote()" disabled id="submitVoteBtn">
+                    Continue voting (1/3)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Application State
+        let currentUser = null;
+        let selectedVoteOption = null;
+        let votesCompleted = 0;
+        const requiredVotes = 3;
+        let websitesData = [];
+        let currentFilter = 'all';
+        
+        // Sample data
+        const sampleWebsites = [
+            {
+                id: 1,
+                title: "Framer AI",
+                url: "framer.com/ai",
+                description: "Revolutionary AI-powered website builder with stunning templates and intuitive drag-and-drop interface. Perfect blend of creativity and functionality.",
+                category: "saas",
+                votes: 342,
+                timeAgo: "2 hours ago",
+                badges: ["HOT"],
+                featured: true
+            },
+            {
+                id: 2,
+                title: "Stripe Checkout",
+                url: "stripe.com/checkout",
+                description: "Beautifully redesigned checkout experience with enhanced mobile optimization and seamless payment flow. Setting new standards for e-commerce UX.",
+                category: "ecommerce",
+                votes: 287,
+                timeAgo: "4 hours ago",
+                badges: ["NEW"]
+            },
+            {
+                id: 3,
+                title: "Maya Chen Studio",
+                url: "mayachen.design",
+                description: "Stunning portfolio showcase with innovative scroll-based animations and impeccable typography. A masterclass in creative web design.",
+                category: "portfolio",
+                votes: 219,
+                timeAgo: "6 hours ago"
+            },
+            {
+                id: 4,
+                title: "Linear 2.0",
+                url: "linear.app",
+                description: "Clean, minimal project management interface with exceptional attention to micro-interactions and user experience details.",
+                category: "saas",
+                votes: 185,
+                timeAgo: "8 hours ago"
+            },
+            {
+                id: 5,
+                title: "Shopify Plus",
+                url: "shopify.com/plus",
+                description: "Enterprise e-commerce platform with sophisticated design system and comprehensive merchant dashboard experience.",
+                category: "ecommerce",
+                votes: 167,
+                timeAgo: "10 hours ago"
+            },
+            {
+                id: 6,
+                title: "Vercel Dashboard",
+                url: "vercel.com/dashboard",
+                description: "Developer-focused dashboard with dark mode perfection and intuitive deployment management interface.",
+                category: "saas",
+                votes: 143,
+                timeAgo: "12 hours ago"
+            }
+        ];
+        
+        const voteComparisons = [
+            {
+                a: { name: "TechFlow Dashboard", category: "SaaS • Analytics Platform", url: "techflow.io" },
+                b: { name: "MinimalShop", category: "E-commerce • Fashion Store", url: "minimalshop.co" }
+            },
+            {
+                a: { name: "CloudSync Pro", category: "SaaS • File Sync", url: "cloudsync.pro" },
+                b: { name: "ArtGallery", category: "Portfolio • Photography", url: "artgallery.com" }
+            },
+            {
+                a: { name: "FreshMart", category: "E-commerce • Groceries", url: "freshmart.io" },
+                b: { name: "DevTools", category: "SaaS • Development", url: "devtools.app" }
+            }
+        ];
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            websitesData = [...sampleWebsites];
+            renderWebsites();
+            updateStats();
+            
+            // Add scroll effect to header
+            window.addEventListener('scroll', function() {
+                const header = document.getElementById('header');
+                if (window.scrollY > 10) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+            
+            // Initialize forms
+            setupForms();
+        });
+
+        // Page Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            const targetPage = document.getElementById(pageId + 'Page');
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            
+            // Update nav
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Authentication
+        function setupForms() {
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleLogin();
+            });
+            
+            document.getElementById('signupForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleSignup();
+            });
+            
+            document.getElementById('submitForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleSubmitWebsite();
+            });
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const button = document.getElementById('loginButton');
+            
+            // Simple validation
+            if (!email || !password) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            // Show loading
+            button.innerHTML = '<span class="loading"></span> Signing in...';
+            button.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                currentUser = {
+                    id: 1,
+                    name: 'John Doe',
+                    email: email,
+                    avatar: email.charAt(0).toUpperCase(),
+                    submissions: 7,
+                    votes: 142,
+                    score: 1284
+                };
+                
+                updateAuthUI();
+                showPage('home');
+                showNotification('Welcome back! 👋', 'success');
+                
+                button.innerHTML = 'Sign In';
+                button.disabled = false;
+            }, 1500);
+        }
+
+        function handleSignup() {
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const button = document.getElementById('signupButton');
+            
+            // Simple validation
+            if (!name || !email || !password) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showNotification('Password must be at least 6 characters', 'error');
+                return;
+            }
+            
+            // Show loading
+            button.innerHTML = '<span class="loading"></span> Creating account...';
+            button.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                currentUser = {
+                    id: 1,
+                    name: name,
+                    email: email,
+                    avatar: name.charAt(0).toUpperCase(),
+                    submissions: 0,
+                    votes: 0,
+                    score: 0
+                };
+                
+                updateAuthUI();
+                showPage('home');
+                showNotification('Account created successfully! 🎉', 'success');
+                
+                button.innerHTML = 'Create Account';
+                button.disabled = false;
+            }, 1500);
+        }
+
+        function handleSubmitWebsite() {
+            const title = document.getElementById('submitTitle').value;
+            const url = document.getElementById('submitUrl').value;
+            const description = document.getElementById('submitDescription').value;
+            const category = document.getElementById('submitCategory').value;
+            const tags = document.getElementById('submitTags').value;
+            const role = document.getElementById('submitRole').value;
+            const button = document.getElementById('submitButton');
+            
+            if (!title || !url || !description || !category) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            // Show loading
+            button.innerHTML = '<span class="loading"></span> Submitting...';
+            button.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                const newWebsite = {
+                    id: websitesData.length + 1,
+                    title: title,
+                    url: url.replace('https://', '').replace('http://', ''),
+                    description: description,
+                    category: category,
+                    votes: 1,
+                    timeAgo: "just now",
+                    badges: ["NEW"]
+                };
+                
+                websitesData.unshift(newWebsite);
+                renderWebsites();
+                updateStats();
+                
+                showPage('home');
+                showNotification('Website submitted successfully! 🚀', 'success');
+                
+                // Reset form
+                document.getElementById('submitForm').reset();
+                button.innerHTML = 'Submit Website';
+                button.disabled = false;
+                
+                // Update user stats
+                if (currentUser) {
+                    currentUser.submissions++;
+                }
+            }, 2000);
+        }
+
+        function updateAuthUI() {
+            if (currentUser) {
+                document.getElementById('authButtons').style.display = 'none';
+                document.getElementById('userMenu').style.display = 'block';
+                document.querySelector('.user-avatar').textContent = currentUser.avatar;
+                
+                // Update profile page
+                document.getElementById('profileAvatar').textContent = currentUser.avatar;
+                document.getElementById('profileName').textContent = currentUser.name;
+                document.getElementById('userSubmissions').textContent = currentUser.submissions;
+                document.getElementById('userVotes').textContent = currentUser.votes;
+                document.getElementById('userScore').textContent = currentUser.score;
+            } else {
+                document.getElementById('authButtons').style.display = 'flex';
+                document.getElementById('userMenu').style.display = 'none';
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            updateAuthUI();
+            showPage('home');
+            showNotification('Logged out successfully', 'info');
+        }
+
+        // Website Rendering
+        function renderWebsites() {
+            const container = document.getElementById('websitesList');
+            let filteredWebsites = websitesData;
+            
+            if (currentFilter !== 'all') {
+                filteredWebsites = websitesData.filter(site => site.category === currentFilter);
+            }
+            
+            container.innerHTML = filteredWebsites.map((website, index) => {
+                const badgeHtml = website.badges ? website.badges.map(badge => 
+                    `<span class="website-badge ${badge.toLowerCase()}">${badge}</span>`
+                ).join('') : '';
+                
+                return `
+                    <div class="website-item" style="animation-delay: ${index * 0.1}s">
+                        ${website.featured ? '<div class="featured-badge">⭐ Featured</div>' : ''}
+                        <div class="website-header">
+                            <div class="website-rank ${index < 3 ? 'top-3' : ''}">${index + 1}</div>
+                            <div class="website-preview">Preview</div>
+                            <div class="website-info">
+                                <div class="website-title">
+                                    ${website.title}
+                                    ${badgeHtml}
+                                </div>
+                                <div class="website-description">${website.description}</div>
+                                <div class="website-meta">
+                                    <a href="#" class="website-url">${website.url}</a>
+                                    <span>•</span>
+                                    <span>${getCategoryName(website.category)}</span>
+                                    <span>•</span>
+                                    <span>${website.timeAgo}</span>
+                                </div>
+                            </div>
+                            <div class="website-actions">
+                                <div class="upvote-btn" onclick="toggleVote(this, ${website.id})">
+                                    <div class="upvote-icon">▲</div>
+                                    <div class="upvote-count">${website.votes}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getCategoryName(category) {
+            const categoryMap = {
+                saas: 'SaaS',
+                ecommerce: 'E-commerce',
+                portfolio: 'Portfolio',
+                agency: 'Agency',
+                mobile: 'Mobile',
+                landing: 'Landing'
+            };
+            return categoryMap[category] || category;
+        }
+
+        function filterWebsites(category) {
+            currentFilter = category;
+            
+            // Update filter UI
+            document.querySelectorAll('.filter').forEach(filter => {
+                filter.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Re-render websites
+            renderWebsites();
+        }
+
+        function toggleVote(button, websiteId) {
+            if (!currentUser) {
+                showNotification('Please login to vote', 'error');
+                showPage('login');
+                return;
+            }
+
+            const website = websitesData.find(site => site.id === websiteId);
+            if (!website) return;
+
+            if (button.classList.contains('voted')) {
+                button.classList.remove('voted');
+                website.votes--;
+                currentUser.votes--;
+            } else {
+                button.classList.add('voted');
+                website.votes++;
+                currentUser.votes++;
+            }
+
+            button.querySelector('.upvote-count').textContent = website.votes;
+            updateStats();
+        }
+
+        function updateStats() {
+            const totalSites = websitesData.length;
+            const totalVotes = websitesData.reduce((sum, site) => sum + site.votes, 0);
+            const totalUsers = 8921 + (currentUser ? 1 : 0);
+
+            // Animate counter
+            animateCounter('totalSites', totalSites);
+            animateCounter('totalVotes', totalVotes);
+            animateCounter('totalUsers', totalUsers);
+        }
+
+        function animateCounter(elementId, targetValue) {
+            const element = document.getElementById(elementId);
+            const currentValue = parseInt(element.textContent.replace(/,/g, ''));
+            const increment = Math.ceil((targetValue - currentValue) / 20);
+            
+            if (currentValue !== targetValue) {
+                element.textContent = (currentValue + increment).toLocaleString();
+                setTimeout(() => animateCounter(elementId, targetValue), 50);
+            }
+        }
+
+        // Voting Modal Functions
+        function openVoteModal() {
+            if (!currentUser) {
+                showNotification('Please login first to submit websites', 'info');
+                showPage('login');
+                return;
+            }
+            
+            document.getElementById('voteModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            loadVoteComparison();
+        }
+
+        function closeVoteModal() {
+            document.getElementById('voteModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            resetVoteState();
+        }
+
+        function resetVoteState() {
+            selectedVoteOption = null;
+            document.querySelectorAll('.vote-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            document.getElementById('submitVoteBtn').disabled = true;
+            updateVoteButton();
+        }
+
+        function loadVoteComparison() {
+            const comparison = voteComparisons[votesCompleted] || voteComparisons[0];
+            
+            document.getElementById('optionATitle').textContent = comparison.a.name;
+            document.getElementById('optionACategory').textContent = comparison.a.category;
+            document.getElementById('optionAUrl').textContent = comparison.a.url;
+            
+            document.getElementById('optionBTitle').textContent = comparison.b.name;
+            document.getElementById('optionBCategory').textContent = comparison.b.category;
+            document.getElementById('optionBUrl').textContent = comparison.b.url;
+        }
+
+        function selectVoteOption(option) {
+            document.querySelectorAll('.vote-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            option.classList.add('selected');
+            selectedVoteOption = option.dataset.option;
+            
+            document.getElementById('submitVoteBtn').disabled = false;
+            updateVoteButton();
+        }
+
+        function updateVoteButton() {
+            const submitBtn = document.getElementById('submitVoteBtn');
+            if (votesCompleted === requiredVotes - 1) {
+                submitBtn.textContent = selectedVoteOption ? 'Complete & Submit Website' : `Complete voting (${votesCompleted + 1}/${requiredVotes})`;
+            } else {
+                submitBtn.textContent = selectedVoteOption ? `Continue voting (${votesCompleted + 1}/${requiredVotes})` : `Continue voting (${votesCompleted + 1}/${requiredVotes})`;
+            }
+        }
+
+        function submitVote() {
+            if (!selectedVoteOption) {
+                showNotification('Please select an option', 'error');
+                return;
+            }
+            
+            votesCompleted++;
+            currentUser.votes++;
+            updateProgressBar();
+            
+            if (votesCompleted < requiredVotes) {
+                showVoteSuccess();
+                setTimeout(() => {
+                    loadVoteComparison();
+                    resetVoteState();
+                }, 1000);
+            } else {
+                showCompletionMessage();
+                setTimeout(() => {
+                    closeVoteModal();
+                    showPage('submit');
+                    votesCompleted = 0; // Reset for demo
+                    updateProgressBar();
+                }, 2000);
+            }
+        }
+
+        function updateProgressBar() {
+            const steps = document.querySelectorAll('.progress-step');
+            steps.forEach((step, index) => {
+                step.classList.remove('completed', 'active');
+                if (index < votesCompleted) {
+                    step.classList.add('completed');
+                } else if (index === votesCompleted) {
+                    step.classList.add('active');
+                }
+            });
+        }
+
+        function showVoteSuccess() {
+            const modal = document.querySelector('.vote-modal-content');
+            const originalContent = modal.innerHTML;
+            
+            modal.innerHTML = `
+                <div class="success-message">
+                    <div class="success-icon">✨</div>
+                    <h2 style="color: #1a1a1a; margin-bottom: 12px;">Great choice!</h2>
+                    <p style="color: #666;">Loading next comparison...</p>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                modal.innerHTML = originalContent;
+                updateProgressBar();
+            }, 1000);
+        }
+
+        function showCompletionMessage() {
+            const modal = document.querySelector('.vote-modal-content');
+            modal.innerHTML = `
+                <div class="success-message">
+                    <div class="success-icon">🎉</div>
+                    <h2 style="color: #1a1a1a; margin-bottom: 16px;">Awesome! You're all set</h2>
+                    <p style="color: #666; font-size: 16px;">Thanks for helping maintain our quality standards.<br>You can now submit your website!</p>
+                </div>
+            `;
+        }
+
+        // Utility Functions
+        function checkAuthAndSubmit() {
+            if (!currentUser) {
+                showNotification('Please login to submit websites', 'info');
+                showPage('login');
+            } else {
+                openVoteModal();
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="font-size: 20px;">
+                        ${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'}
+                    </div>
+                    <div>
+                        <div style="font-weight: 600; margin-bottom: 2px;">
+                            ${type === 'success' ? 'Success' : type === 'error' ? 'Error' : 'Info'}
+                        </div>
+                        <div style="font-size: 14px; color: #666;">${message}</div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('mobile-menu');
+        }
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(e) {
+            const userMenu = document.getElementById('userMenu');
+            const dropdown = document.getElementById('userDropdown');
+            
+            if (userMenu && !userMenu.contains(e.target)) {
+                dropdown.classList.remove('active');
+            }
+            
+            // Close vote modal when clicking outside
+            const voteModal = document.getElementById('voteModal');
+            if (e.target === voteModal) {
+                closeVoteModal();
+            }
+        });
+
+        // Add some sample user activity for profile page
+        function updateProfileData() {
+            if (!currentUser) return;
+            
+            const recentSubmissions = document.getElementById('recentSubmissions');
+            const recentVotes = document.getElementById('recentVotes');
+            
+            recentSubmissions.innerHTML = `
+                <div style="padding: 12px 0; border-bottom: 1px solid #f0f0f0;">
+                    <div style="font-weight: 600; margin-bottom: 4px;">Framer AI</div>
+                    <div style="font-size: 12px; color: #666;">342 votes • 2 hours ago</div>
+                </div>
+                <div style="padding: 12px 0; border-bottom: 1px solid #f0f0f0;">
+                    <div style="font-weight: 600; margin-bottom: 4px;">My Portfolio</div>
+                    <div style="font-size: 12px; color: #666;">89 votes • 1 day ago</div>
+                </div>
+                <div style="padding: 12px 0;">
+                    <div style="font-weight: 600; margin-bottom: 4px;">TaskFlow App</div>
+                    <div style="font-size: 12px; color: #666;">156 votes • 3 days ago</div>
+                </div>
+            `;
+            
+            recentVotes.innerHTML = `
+                <div style="padding: 12px 0; border-bottom: 1px solid #f0f0f0;">
+                    <div style="font-weight: 600; margin-bottom: 4px;">Voted for Linear 2.0</div>
+                    <div style="font-size: 12px; color: #666;">1 hour ago</div>
+                </div>
+                <div style="padding: 12px 0; border-bottom: 1px solid #f0f0f0;">
+                    <div style="font-weight: 600; margin-bottom: 4px;">Voted for Maya Chen Studio</div>
+                    <div style="font-size: 12px; color: #666;">3 hours ago</div>
+                </div>
+                <div style="padding: 12px 0;">
+                    <div style="font-weight: 600; margin-bottom: 4px;">Voted for Stripe Checkout</div>
+                    <div style="font-size: 12px; color: #666;">5 hours ago</div>
+                </div>
+            `;
+        }
+
+        // Initialize profile data when showing profile page
+        const originalShowPage = showPage;
+        showPage = function(pageId) {
+            originalShowPage(pageId);
+            if (pageId === 'profile' && currentUser) {
+                updateProfileData();
+            }
+        };
+
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeVoteModal();
+                const dropdown = document.getElementById('userDropdown');
+                dropdown.classList.remove('active');
+            }
+        });
+        
+        // Add smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
