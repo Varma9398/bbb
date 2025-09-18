@@ -1260,15 +1260,15 @@
                 
                 <div class="hero-stats">
                     <div class="stat">
-                        <div class="stat-number" id="totalSites">3,247</div>
+                        <div class="stat-number" id="totalSites">0</div>
                         <div class="stat-label">websites ranked</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-number" id="totalVotes">28,459</div>
+                        <div class="stat-number" id="totalVotes">0</div>
                         <div class="stat-label">design votes</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-number" id="totalUsers">8,921</div>
+                        <div class="stat-number" id="totalUsers">0</div>
                         <div class="stat-label">active hunters</div>
                     </div>
                 </div>
@@ -1433,15 +1433,15 @@
                 <p>Member since November 2024</p>
                 <div class="profile-stats">
                     <div class="profile-stat">
-                        <div class="profile-stat-number" id="userSubmissions">7</div>
+                        <div class="profile-stat-number" id="userSubmissions">0</div>
                         <div class="profile-stat-label">Submissions</div>
                     </div>
                     <div class="profile-stat">
-                        <div class="profile-stat-number" id="userVotes">142</div>
+                        <div class="profile-stat-number" id="userVotes">0</div>
                         <div class="profile-stat-label">Votes Cast</div>
                     </div>
                     <div class="profile-stat">
-                        <div class="profile-stat-number" id="userScore">1,284</div>
+                        <div class="profile-stat-number" id="userScore">0</div>
                         <div class="profile-stat-label">Hunter Score</div>
                     </div>
                 </div>
@@ -1512,92 +1512,64 @@
 
     <script>
         // Application State
-        let currentUser = null;
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
         let selectedVoteOption = null;
-        let votesCompleted = 0;
+        let votesCompleted = parseInt(localStorage.getItem('votesCompleted')) || 0;
         const requiredVotes = 3;
-        let websitesData = [];
+        let websitesData = JSON.parse(localStorage.getItem('websitesData')) || [];
         let currentFilter = 'all';
+        let userVotes = JSON.parse(localStorage.getItem('userVotes')) || {};
         
-        // Sample data
-        const sampleWebsites = [
-            {
-                id: 1,
-                title: "Framer AI",
-                url: "framer.com/ai",
-                description: "Revolutionary AI-powered website builder with stunning templates and intuitive drag-and-drop interface. Perfect blend of creativity and functionality.",
-                category: "saas",
-                votes: 342,
-                timeAgo: "2 hours ago",
-                badges: ["HOT"],
-                featured: true
-            },
-            {
-                id: 2,
-                title: "Stripe Checkout",
-                url: "stripe.com/checkout",
-                description: "Beautifully redesigned checkout experience with enhanced mobile optimization and seamless payment flow. Setting new standards for e-commerce UX.",
-                category: "ecommerce",
-                votes: 287,
-                timeAgo: "4 hours ago",
-                badges: ["NEW"]
-            },
-            {
-                id: 3,
-                title: "Maya Chen Studio",
-                url: "mayachen.design",
-                description: "Stunning portfolio showcase with innovative scroll-based animations and impeccable typography. A masterclass in creative web design.",
-                category: "portfolio",
-                votes: 219,
-                timeAgo: "6 hours ago"
-            },
-            {
-                id: 4,
-                title: "Linear 2.0",
-                url: "linear.app",
-                description: "Clean, minimal project management interface with exceptional attention to micro-interactions and user experience details.",
-                category: "saas",
-                votes: 185,
-                timeAgo: "8 hours ago"
-            },
-            {
-                id: 5,
-                title: "Shopify Plus",
-                url: "shopify.com/plus",
-                description: "Enterprise e-commerce platform with sophisticated design system and comprehensive merchant dashboard experience.",
-                category: "ecommerce",
-                votes: 167,
-                timeAgo: "10 hours ago"
-            },
-            {
-                id: 6,
-                title: "Vercel Dashboard",
-                url: "vercel.com/dashboard",
-                description: "Developer-focused dashboard with dark mode perfection and intuitive deployment management interface.",
-                category: "saas",
-                votes: 143,
-                timeAgo: "12 hours ago"
-            }
-        ];
+        // Real data storage functions
+        function saveToStorage() {
+            localStorage.setItem('websitesData', JSON.stringify(websitesData));
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            localStorage.setItem('votesCompleted', votesCompleted.toString());
+            localStorage.setItem('userVotes', JSON.stringify(userVotes));
+        }
         
-        const voteComparisons = [
-            {
-                a: { name: "TechFlow Dashboard", category: "SaaS • Analytics Platform", url: "techflow.io" },
-                b: { name: "MinimalShop", category: "E-commerce • Fashion Store", url: "minimalshop.co" }
-            },
-            {
-                a: { name: "CloudSync Pro", category: "SaaS • File Sync", url: "cloudsync.pro" },
-                b: { name: "ArtGallery", category: "Portfolio • Photography", url: "artgallery.com" }
-            },
-            {
-                a: { name: "FreshMart", category: "E-commerce • Groceries", url: "freshmart.io" },
-                b: { name: "DevTools", category: "SaaS • Development", url: "devtools.app" }
+        function generateId() {
+            return Date.now() + Math.random().toString(36).substr(2, 9);
+        }
+        
+        function getTimeAgo(timestamp) {
+            const now = new Date();
+            const time = new Date(timestamp);
+            const diffInMs = now - time;
+            const diffInMinutes = Math.floor(diffInMs / (1000 * 60));
+            const diffInHours = Math.floor(diffInMs / (1000 * 60 * 60));
+            const diffInDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
+            
+            if (diffInMinutes < 1) return "just now";
+            if (diffInMinutes < 60) return `${diffInMinutes} minute${diffInMinutes > 1 ? 's' : ''} ago`;
+            if (diffInHours < 24) return `${diffInHours} hour${diffInHours > 1 ? 's' : ''} ago`;
+            return `${diffInDays} day${diffInDays > 1 ? 's' : ''} ago`;
+        }
+        
+        // Initialize with some starter content if empty
+        function initializeData() {
+            if (websitesData.length === 0) {
+                websitesData = [
+                    {
+                        id: generateId(),
+                        title: "SiteHunt",
+                        url: "sitehunt.dev",
+                        description: "A platform for discovering and sharing exceptional web designs. Built with modern web technologies and focused on user experience.",
+                        category: "saas",
+                        votes: 1,
+                        timestamp: new Date().toISOString(),
+                        submittedBy: "admin",
+                        badges: ["NEW"]
+                    }
+                ];
+                saveToStorage();
             }
-        ];
+        }
 
         // Initialize app
         document.addEventListener('DOMContentLoaded', function() {
-            websitesData = [...sampleWebsites];
+            initializeData();
+            updateAuthUI();
             renderWebsites();
             updateStats();
             
@@ -1656,13 +1628,18 @@
         }
 
         function handleLogin() {
-            const email = document.getElementById('loginEmail').value;
+            const email = document.getElementById('loginEmail').value.trim();
             const password = document.getElementById('loginPassword').value;
             const button = document.getElementById('loginButton');
             
-            // Simple validation
+            // Validation
             if (!email || !password) {
                 showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            if (!isValidEmail(email)) {
+                showNotification('Please enter a valid email address', 'error');
                 return;
             }
             
@@ -1670,36 +1647,53 @@
             button.innerHTML = '<span class="loading"></span> Signing in...';
             button.disabled = true;
             
-            // Simulate API call
+            // Real authentication logic
             setTimeout(() => {
-                currentUser = {
-                    id: 1,
-                    name: 'John Doe',
-                    email: email,
-                    avatar: email.charAt(0).toUpperCase(),
-                    submissions: 7,
-                    votes: 142,
-                    score: 1284
-                };
+                const users = JSON.parse(localStorage.getItem('users')) || {};
+                const user = users[email];
                 
-                updateAuthUI();
-                showPage('home');
-                showNotification('Welcome back! 👋', 'success');
+                if (user && user.password === password) {
+                    currentUser = {
+                        id: user.id,
+                        name: user.name,
+                        email: email,
+                        avatar: user.name.charAt(0).toUpperCase(),
+                        joinDate: user.joinDate,
+                        submissions: getUserSubmissionCount(user.id),
+                        votes: getUserVoteCount(user.id),
+                        score: calculateUserScore(user.id)
+                    };
+                    
+                    saveToStorage();
+                    updateAuthUI();
+                    showPage('home');
+                    showNotification(`Welcome back, ${currentUser.name}! 👋`, 'success');
+                    
+                    // Clear form
+                    document.getElementById('loginForm').reset();
+                } else {
+                    showNotification('Invalid email or password', 'error');
+                }
                 
                 button.innerHTML = 'Sign In';
                 button.disabled = false;
-            }, 1500);
+            }, 800);
         }
 
         function handleSignup() {
-            const name = document.getElementById('signupName').value;
-            const email = document.getElementById('signupEmail').value;
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
             const password = document.getElementById('signupPassword').value;
             const button = document.getElementById('signupButton');
             
-            // Simple validation
+            // Validation
             if (!name || !email || !password) {
                 showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            if (!isValidEmail(email)) {
+                showNotification('Please enter a valid email address', 'error');
                 return;
             }
             
@@ -1712,33 +1706,60 @@
             button.innerHTML = '<span class="loading"></span> Creating account...';
             button.disabled = true;
             
-            // Simulate API call
+            // Real user creation
             setTimeout(() => {
+                const users = JSON.parse(localStorage.getItem('users')) || {};
+                
+                // Check if user already exists
+                if (users[email]) {
+                    showNotification('An account with this email already exists', 'error');
+                    button.innerHTML = 'Create Account';
+                    button.disabled = false;
+                    return;
+                }
+                
+                const userId = generateId();
+                const now = new Date().toISOString();
+                
+                // Create new user
+                users[email] = {
+                    id: userId,
+                    name: name,
+                    password: password,
+                    joinDate: now
+                };
+                
+                localStorage.setItem('users', JSON.stringify(users));
+                
                 currentUser = {
-                    id: 1,
+                    id: userId,
                     name: name,
                     email: email,
                     avatar: name.charAt(0).toUpperCase(),
+                    joinDate: now,
                     submissions: 0,
                     votes: 0,
                     score: 0
                 };
                 
+                saveToStorage();
                 updateAuthUI();
                 showPage('home');
-                showNotification('Account created successfully! 🎉', 'success');
+                showNotification(`Welcome to SiteHunt, ${name}! 🎉`, 'success');
                 
+                // Clear form
+                document.getElementById('signupForm').reset();
                 button.innerHTML = 'Create Account';
                 button.disabled = false;
-            }, 1500);
+            }, 800);
         }
 
         function handleSubmitWebsite() {
-            const title = document.getElementById('submitTitle').value;
-            const url = document.getElementById('submitUrl').value;
-            const description = document.getElementById('submitDescription').value;
+            const title = document.getElementById('submitTitle').value.trim();
+            const url = document.getElementById('submitUrl').value.trim();
+            const description = document.getElementById('submitDescription').value.trim();
             const category = document.getElementById('submitCategory').value;
-            const tags = document.getElementById('submitTags').value;
+            const tags = document.getElementById('submitTags').value.trim();
             const role = document.getElementById('submitRole').value;
             const button = document.getElementById('submitButton');
             
@@ -1747,24 +1768,45 @@
                 return;
             }
             
+            if (!isValidUrl(url)) {
+                showNotification('Please enter a valid URL', 'error');
+                return;
+            }
+            
+            // Check if URL already exists
+            const cleanUrl = cleanUrlForComparison(url);
+            const existingWebsite = websitesData.find(site => cleanUrlForComparison(site.url) === cleanUrl);
+            if (existingWebsite) {
+                showNotification('This website has already been submitted', 'error');
+                return;
+            }
+            
             // Show loading
             button.innerHTML = '<span class="loading"></span> Submitting...';
             button.disabled = true;
             
-            // Simulate API call
             setTimeout(() => {
                 const newWebsite = {
-                    id: websitesData.length + 1,
+                    id: generateId(),
                     title: title,
-                    url: url.replace('https://', '').replace('http://', ''),
+                    url: cleanUrl,
                     description: description,
                     category: category,
+                    tags: tags.split(',').map(tag => tag.trim()).filter(tag => tag),
                     votes: 1,
-                    timeAgo: "just now",
+                    timestamp: new Date().toISOString(),
+                    submittedBy: currentUser.id,
+                    submitterName: currentUser.name,
+                    role: role,
                     badges: ["NEW"]
                 };
                 
                 websitesData.unshift(newWebsite);
+                
+                // Auto-vote for own submission
+                userVotes[newWebsite.id] = true;
+                
+                saveToStorage();
                 renderWebsites();
                 updateStats();
                 
@@ -1777,10 +1819,12 @@
                 button.disabled = false;
                 
                 // Update user stats
-                if (currentUser) {
-                    currentUser.submissions++;
-                }
-            }, 2000);
+                currentUser.submissions = getUserSubmissionCount(currentUser.id);
+                currentUser.votes = getUserVoteCount(currentUser.id);
+                currentUser.score = calculateUserScore(currentUser.id);
+                saveToStorage();
+                updateAuthUI();
+            }, 1000);
         }
 
         function updateAuthUI() {
@@ -1789,22 +1833,42 @@
                 document.getElementById('userMenu').style.display = 'block';
                 document.querySelector('.user-avatar').textContent = currentUser.avatar;
                 
-                // Update profile page
-                document.getElementById('profileAvatar').textContent = currentUser.avatar;
-                document.getElementById('profileName').textContent = currentUser.name;
-                document.getElementById('userSubmissions').textContent = currentUser.submissions;
-                document.getElementById('userVotes').textContent = currentUser.votes;
-                document.getElementById('userScore').textContent = currentUser.score;
+                // Update profile page with real data
+                updateProfilePage();
             } else {
                 document.getElementById('authButtons').style.display = 'flex';
                 document.getElementById('userMenu').style.display = 'none';
             }
         }
+        
+        function updateProfilePage() {
+            if (!currentUser) return;
+            
+            document.getElementById('profileAvatar').textContent = currentUser.avatar;
+            document.getElementById('profileName').textContent = currentUser.name;
+            document.getElementById('userSubmissions').textContent = currentUser.submissions || 0;
+            document.getElementById('userVotes').textContent = currentUser.votes || 0;
+            document.getElementById('userScore').textContent = currentUser.score || 0;
+            
+            // Update join date if available
+            if (currentUser.joinDate) {
+                const joinDate = new Date(currentUser.joinDate);
+                const monthNames = ["January", "February", "March", "April", "May", "June",
+                    "July", "August", "September", "October", "November", "December"
+                ];
+                const formattedDate = `${monthNames[joinDate.getMonth()]} ${joinDate.getFullYear()}`;
+                document.querySelector('.profile-header p').textContent = `Member since ${formattedDate}`;
+            }
+        }
 
         function logout() {
             currentUser = null;
+            userVotes = {};
+            saveToStorage();
             updateAuthUI();
             showPage('home');
+            renderWebsites();
+            updateStats();
             showNotification('Logged out successfully', 'info');
         }
 
@@ -1822,12 +1886,18 @@
                     `<span class="website-badge ${badge.toLowerCase()}">${badge}</span>`
                 ).join('') : '';
                 
+                const isVoted = userVotes[website.id] || false;
+                const timeAgo = website.timestamp ? getTimeAgo(website.timestamp) : 'unknown';
+                const submitterInfo = website.submitterName ? `by ${website.submitterName}` : '';
+                
                 return `
                     <div class="website-item" style="animation-delay: ${index * 0.1}s">
                         ${website.featured ? '<div class="featured-badge">⭐ Featured</div>' : ''}
                         <div class="website-header">
                             <div class="website-rank ${index < 3 ? 'top-3' : ''}">${index + 1}</div>
-                            <div class="website-preview">Preview</div>
+                            <div class="website-preview" onclick="openWebsite('${website.url}')" title="Visit ${website.title}">
+                                <div style="font-size: 10px; font-weight: 600; color: #ff6154;">VISIT</div>
+                            </div>
                             <div class="website-info">
                                 <div class="website-title">
                                     ${website.title}
@@ -1835,15 +1905,16 @@
                                 </div>
                                 <div class="website-description">${website.description}</div>
                                 <div class="website-meta">
-                                    <a href="#" class="website-url">${website.url}</a>
+                                    <a href="#" onclick="openWebsite('${website.url}')" class="website-url">${website.url}</a>
                                     <span>•</span>
                                     <span>${getCategoryName(website.category)}</span>
                                     <span>•</span>
-                                    <span>${website.timeAgo}</span>
+                                    <span>${timeAgo}</span>
+                                    ${submitterInfo ? `<span>•</span><span>${submitterInfo}</span>` : ''}
                                 </div>
                             </div>
                             <div class="website-actions">
-                                <div class="upvote-btn" onclick="toggleVote(this, ${website.id})">
+                                <div class="upvote-btn ${isVoted ? 'voted' : ''}" onclick="toggleVote(this, '${website.id}')">
                                     <div class="upvote-icon">▲</div>
                                     <div class="upvote-count">${website.votes}</div>
                                 </div>
@@ -1888,25 +1959,44 @@
 
             const website = websitesData.find(site => site.id === websiteId);
             if (!website) return;
+            
+            // Check if user is trying to vote on their own submission
+            if (website.submittedBy === currentUser.id) {
+                showNotification('You cannot vote on your own submission', 'info');
+                return;
+            }
 
-            if (button.classList.contains('voted')) {
+            const isCurrentlyVoted = userVotes[websiteId] || false;
+            
+            if (isCurrentlyVoted) {
+                // Remove vote
+                delete userVotes[websiteId];
+                website.votes = Math.max(0, website.votes - 1);
                 button.classList.remove('voted');
-                website.votes--;
-                currentUser.votes--;
+                showNotification('Vote removed', 'info');
             } else {
-                button.classList.add('voted');
+                // Add vote
+                userVotes[websiteId] = true;
                 website.votes++;
-                currentUser.votes++;
+                button.classList.add('voted');
+                showNotification('Thanks for voting! 👍', 'success');
             }
 
             button.querySelector('.upvote-count').textContent = website.votes;
+            
+            // Update user stats
+            currentUser.votes = getUserVoteCount(currentUser.id);
+            currentUser.score = calculateUserScore(currentUser.id);
+            
+            saveToStorage();
             updateStats();
         }
 
         function updateStats() {
             const totalSites = websitesData.length;
             const totalVotes = websitesData.reduce((sum, site) => sum + site.votes, 0);
-            const totalUsers = 8921 + (currentUser ? 1 : 0);
+            const users = JSON.parse(localStorage.getItem('users')) || {};
+            const totalUsers = Object.keys(users).length;
 
             // Animate counter
             animateCounter('totalSites', totalSites);
@@ -1933,6 +2023,15 @@
                 return;
             }
             
+            // Check if user has already completed required votes
+            const userVoteCount = getUserVoteCount(currentUser.id);
+            if (userVoteCount >= requiredVotes) {
+                // User has earned the right to submit
+                showPage('submit');
+                return;
+            }
+            
+            // Show voting modal
             document.getElementById('voteModal').classList.add('active');
             document.body.style.overflow = 'hidden';
             loadVoteComparison();
@@ -1954,15 +2053,35 @@
         }
 
         function loadVoteComparison() {
-            const comparison = voteComparisons[votesCompleted] || voteComparisons[0];
+            // Get two random websites for comparison (excluding user's own submissions)
+            const otherWebsites = websitesData.filter(site => 
+                site.submittedBy !== currentUser.id && 
+                site.id !== 'demo' // Exclude demo content
+            );
             
-            document.getElementById('optionATitle').textContent = comparison.a.name;
-            document.getElementById('optionACategory').textContent = comparison.a.category;
-            document.getElementById('optionAUrl').textContent = comparison.a.url;
+            if (otherWebsites.length < 2) {
+                // Not enough websites to compare, allow direct submission
+                showNotification('Not enough websites to compare. You can submit directly!', 'info');
+                closeVoteModal();
+                showPage('submit');
+                return;
+            }
             
-            document.getElementById('optionBTitle').textContent = comparison.b.name;
-            document.getElementById('optionBCategory').textContent = comparison.b.category;
-            document.getElementById('optionBUrl').textContent = comparison.b.url;
+            // Select two random websites
+            const shuffled = otherWebsites.sort(() => 0.5 - Math.random());
+            const websiteA = shuffled[0];
+            const websiteB = shuffled[1];
+            
+            document.getElementById('optionATitle').textContent = websiteA.title;
+            document.getElementById('optionACategory').textContent = `${getCategoryName(websiteA.category)} • ${websiteA.url}`;
+            document.getElementById('optionAUrl').textContent = websiteA.url;
+            
+            document.getElementById('optionBTitle').textContent = websiteB.title;
+            document.getElementById('optionBCategory').textContent = `${getCategoryName(websiteB.category)} • ${websiteB.url}`;
+            document.getElementById('optionBUrl').textContent = websiteB.url;
+            
+            // Store the comparison for voting
+            window.currentComparison = { a: websiteA, b: websiteB };
         }
 
         function selectVoteOption(option) {
@@ -1986,14 +2105,30 @@
         }
 
         function submitVote() {
-            if (!selectedVoteOption) {
+            if (!selectedVoteOption || !window.currentComparison) {
                 showNotification('Please select an option', 'error');
                 return;
             }
             
+            // Record the vote
+            const winningWebsite = selectedVoteOption === 'a' ? window.currentComparison.a : window.currentComparison.b;
+            const votingHistory = JSON.parse(localStorage.getItem('votingHistory')) || [];
+            votingHistory.push({
+                userId: currentUser.id,
+                winningWebsiteId: winningWebsite.id,
+                timestamp: new Date().toISOString(),
+                comparison: window.currentComparison
+            });
+            localStorage.setItem('votingHistory', JSON.stringify(votingHistory));
+            
             votesCompleted++;
-            currentUser.votes++;
+            
+            // Update user's vote count
+            currentUser.votes = getUserVoteCount(currentUser.id);
+            currentUser.score = calculateUserScore(currentUser.id);
+            
             updateProgressBar();
+            saveToStorage();
             
             if (votesCompleted < requiredVotes) {
                 showVoteSuccess();
@@ -2006,8 +2141,9 @@
                 setTimeout(() => {
                     closeVoteModal();
                     showPage('submit');
-                    votesCompleted = 0; // Reset for demo
+                    votesCompleted = 0; // Reset for future submissions
                     updateProgressBar();
+                    saveToStorage();
                 }, 2000);
             }
         }
@@ -2054,13 +2190,53 @@
         }
 
         // Utility Functions
-        function checkAuthAndSubmit() {
-            if (!currentUser) {
-                showNotification('Please login to submit websites', 'info');
-                showPage('login');
-            } else {
-                openVoteModal();
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        function isValidUrl(url) {
+            try {
+                // Add protocol if missing
+                if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                    url = 'https://' + url;
+                }
+                new URL(url);
+                return true;
+            } catch {
+                return false;
             }
+        }
+        
+        function cleanUrlForComparison(url) {
+            return url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '').toLowerCase();
+        }
+        
+        function openWebsite(url) {
+            let fullUrl = url;
+            if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                fullUrl = 'https://' + url;
+            }
+            window.open(fullUrl, '_blank', 'noopener,noreferrer');
+        }
+        
+        function getUserSubmissionCount(userId) {
+            return websitesData.filter(site => site.submittedBy === userId).length;
+        }
+        
+        function getUserVoteCount(userId) {
+            const votingHistory = JSON.parse(localStorage.getItem('votingHistory')) || [];
+            return votingHistory.filter(vote => vote.userId === userId).length + Object.keys(userVotes).length;
+        }
+        
+        function calculateUserScore(userId) {
+            const submissions = getUserSubmissionCount(userId);
+            const votes = getUserVoteCount(userId);
+            const submissionVotes = websitesData
+                .filter(site => site.submittedBy === userId)
+                .reduce((sum, site) => sum + (site.votes || 0), 0);
+            
+            return (submissions * 10) + (votes * 2) + (submissionVotes * 5);
         }
 
         function showNotification(message, type = 'info') {
@@ -2123,35 +2299,44 @@
             const recentSubmissions = document.getElementById('recentSubmissions');
             const recentVotes = document.getElementById('recentVotes');
             
-            recentSubmissions.innerHTML = `
-                <div style="padding: 12px 0; border-bottom: 1px solid #f0f0f0;">
-                    <div style="font-weight: 600; margin-bottom: 4px;">Framer AI</div>
-                    <div style="font-size: 12px; color: #666;">342 votes • 2 hours ago</div>
-                </div>
-                <div style="padding: 12px 0; border-bottom: 1px solid #f0f0f0;">
-                    <div style="font-weight: 600; margin-bottom: 4px;">My Portfolio</div>
-                    <div style="font-size: 12px; color: #666;">89 votes • 1 day ago</div>
-                </div>
-                <div style="padding: 12px 0;">
-                    <div style="font-weight: 600; margin-bottom: 4px;">TaskFlow App</div>
-                    <div style="font-size: 12px; color: #666;">156 votes • 3 days ago</div>
-                </div>
-            `;
+            // Get user's actual submissions
+            const userSubmissions = websitesData
+                .filter(site => site.submittedBy === currentUser.id)
+                .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+                .slice(0, 3);
             
-            recentVotes.innerHTML = `
-                <div style="padding: 12px 0; border-bottom: 1px solid #f0f0f0;">
-                    <div style="font-weight: 600; margin-bottom: 4px;">Voted for Linear 2.0</div>
-                    <div style="font-size: 12px; color: #666;">1 hour ago</div>
-                </div>
-                <div style="padding: 12px 0; border-bottom: 1px solid #f0f0f0;">
-                    <div style="font-weight: 600; margin-bottom: 4px;">Voted for Maya Chen Studio</div>
-                    <div style="font-size: 12px; color: #666;">3 hours ago</div>
-                </div>
-                <div style="padding: 12px 0;">
-                    <div style="font-weight: 600; margin-bottom: 4px;">Voted for Stripe Checkout</div>
-                    <div style="font-size: 12px; color: #666;">5 hours ago</div>
-                </div>
-            `;
+            if (userSubmissions.length > 0) {
+                recentSubmissions.innerHTML = userSubmissions.map(site => `
+                    <div style="padding: 12px 0; border-bottom: 1px solid #f0f0f0;">
+                        <div style="font-weight: 600; margin-bottom: 4px;">${site.title}</div>
+                        <div style="font-size: 12px; color: #666;">${site.votes} votes • ${getTimeAgo(site.timestamp)}</div>
+                    </div>
+                `).join('');
+            } else {
+                recentSubmissions.innerHTML = '<div style="color: #999; text-align: center; padding: 20px;">No submissions yet</div>';
+            }
+            
+            // Get user's voting history
+            const votingHistory = JSON.parse(localStorage.getItem('votingHistory')) || [];
+            const userVotingHistory = votingHistory
+                .filter(vote => vote.userId === currentUser.id)
+                .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+                .slice(0, 3);
+            
+            if (userVotingHistory.length > 0) {
+                recentVotes.innerHTML = userVotingHistory.map(vote => {
+                    const winningWebsite = websitesData.find(site => site.id === vote.winningWebsiteId);
+                    const websiteName = winningWebsite ? winningWebsite.title : 'Unknown Website';
+                    return `
+                        <div style="padding: 12px 0; border-bottom: 1px solid #f0f0f0;">
+                            <div style="font-weight: 600; margin-bottom: 4px;">Voted for ${websiteName}</div>
+                            <div style="font-size: 12px; color: #666;">${getTimeAgo(vote.timestamp)}</div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                recentVotes.innerHTML = '<div style="color: #999; text-align: center; padding: 20px;">No votes yet</div>';
+            }
         }
 
         // Initialize profile data when showing profile page
